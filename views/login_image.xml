@@ -1,0 +1,36 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_login_list">
+        <field name="name">login.image.list</field>  <!-- better to reflect the type -->
+        <field name="model">login.image</field>
+        <field name="priority" eval="16"/>
+        <field name="arch" type="xml">
+            <list string="Background Images">  <!-- updated string for clarity -->
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_login_form">
+        <field name="name">login.image.form</field>  <!-- optional improvement -->
+        <field name="model">login.image</field>
+        <field name="priority" eval="16"/>
+        <field name="arch" type="xml">
+            <form string="Image">
+                <group>
+                    <field name="name" invisible="0" readonly="1" force_save="1"/>
+                    <field widget="binary" height="64" name="image" filename="name" />
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_image_data">
+        <field name="name">Image</field>
+        <field name="res_model">login.image</field>
+        <field name="view_mode">list,form</field>  <!-- ← changed from tree,form -->
+    </record>
+
+    <menuitem id="menu_image" name="Background Image" parent="base.menu_users" action="login_background.action_image_data"/>
+  </data>
+</odoo>
