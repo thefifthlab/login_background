@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. Layout -->
+    <template id="left_login_layout" name="Left Login Layout">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100vh; display: flex; align-items: center;">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-5">
+                            <div class="card shadow-lg">
+                                <div class="card-body p-5">
+                                    <t t-out="0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. Main Login Template (This is what /web/login calls) -->
+    <template id="left_login_template" name="Login" inherit_id="web.login" priority="100">
+        <xpath expr="//t[@t-call='web.login_layout']" position="replace">
+            <t t-call="login_background.left_login_layout"/>
+        </xpath>
+    </template>
+
+</odoo>

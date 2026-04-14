@@ -1,0 +1,121 @@
+<odoo>
+    <!-- Right-side Login Layout - No Header & No Footer -->
+    <template id="right_login_layout" name="Right Login Layout">
+        <t t-call="web.frontend_layout">
+            <!-- Remove header and footer completely -->
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+            <t t-set="body_classname" t-value="'bg-100'"/>
+
+            <!-- Full viewport background -->
+            <div class="background d-flex justify-content-end align-items-stretch vh-100"
+                 t-attf-style="background-image: url('#{background_src}');
+                               background-color: #{background_color};
+                               background-size: cover;
+                               background-position: center;
+                               width: 100%;">
+
+                <!-- Right side container -->
+                <div class="container-fluid h-100 p-0 d-flex justify-content-end align-items-stretch">
+
+                    <!-- Login Card -->
+                    <div id="bcard"
+                         t-attf-class="card border-0 shadow {{login_card_classes}} o_database_list"
+                         style="width: 680px;
+                                max-width: 100%;
+                                height: 100%;
+                                border-radius: 0;
+                                display: flex;
+                                flex-direction: column;
+                                overflow: hidden;">
+
+                        <!-- Card Body -->
+                        <div class="card-body d-flex flex-column justify-content-center flex-grow-1 px-4 py-5">
+
+                            <!-- Company Logo -->
+                            <div class="text-center pb-4 border-bottom mb-4">
+                                <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}"
+                                     alt="Company Logo"
+                                     style="max-height: 110px; max-width: 100%; width: auto;"/>
+                            </div>
+
+                            <!-- Login Form Content (injected from child template) -->
+                            <t t-out="0"/>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Login Template -->
+    <template id="login_background.right_login_template" name="Login">
+        <t t-call="login_background.right_login_layout">
+
+            <form class="oe_login_form" role="form" t-attf-action="/web/login" method="post"
+                  onsubmit="this.action = '/web/login' + location.hash">
+
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <!-- Database Selector -->
+                <div class="form-group field-db mb-3" t-if="databases and len(databases) &gt; 1">
+                    <div t-attf-class="input-group {{'input-group-sm' if form_small else ''}}">
+                        <input type="text" name="db" t-att-value="request.db" id="db"
+                               t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                               required="required" readonly="readonly"/>
+                        <span class="input-group-append">
+                            <a role="button" href="/web/database/selector" class="btn btn-secondary">
+                                Select <i class="fa fa-database"></i>
+                            </a>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Login & Password -->
+                <div class="form-group field-login mb-3">
+                    <input type="text" placeholder="Email ..." name="login" t-att-value="login" id="login"
+                           t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                           required="required" autofocus="autofocus" autocapitalize="off"/>
+                </div>
+
+                <div class="form-group field-password mb-4">
+                    <input type="password" placeholder="Password ..." name="password" id="password"
+                           t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                           required="required" autocomplete="current-password"
+                           t-att-autofocus="'autofocus' if login else None"
+                           maxlength="4096"/>
+                </div>
+
+                <!-- Error / Success Messages -->
+                <p class="alert alert-danger" t-if="error" role="alert">
+                    <t t-esc="error"/>
+                </p>
+                <p class="alert alert-success" t-if="message" role="status">
+                    <t t-esc="message"/>
+                </p>
+
+                <!-- Login Button -->
+                <div class="d-grid gap-2 mb-4">
+                    <button type="submit" class="btn btn-primary py-2">Log in</button>
+                    <t t-if="debug">
+                        <button type="submit" name="redirect" value="/web/become"
+                                class="btn btn-link btn-sm">Log in as superuser</button>
+                    </t>
+                </div>
+
+                <div class="o_login_auth mb-3"/>
+
+                <!-- Bottom Links -->
+                <div class="d-flex justify-content-between small">
+                    <a t-if="signup_enabled" t-attf-href="/web/signup?{{ keep_query() }}">Don't have an account?</a>
+                    <a t-if="reset_password_enabled" t-attf-href="/web/reset_password?{{ keep_query() }}">Reset Password</a>
+                </div>
+
+                <input type="hidden" name="redirect" t-att-value="redirect"/>
+            </form>
+
+        </t>
+    </template>
+</odoo>
